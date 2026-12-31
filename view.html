@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amar Khata</title>
+<style>
+body{margin:0;background:#faf7f0;color:#222;font:17px/1.5 system-ui,sans-serif}main{max-width:480px;margin:auto;padding:16px}
+h1{color:#8a1c1c;margin:4px 0}.c{background:#fff;border:1px solid #e4ded0;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}
+.r{color:#b3261e}.g{color:#146c3a}small{color:#666}
+</style>
+</head>
+<body><main><h1>📒 Amar Khata</h1><div id="out">লিংকটি ঠিক নেই। / Invalid link.</div></main>
+<script>
+function show(){
+  try{
+    const b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');
+    const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
+    const L=d.l,tk=n=>'₹'+Number(n).toLocaleString('en-IN'),dmy=s=>String(s).split('-').reverse().join('/');
+    const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+    const row=(a,sub,b,cls)=>{const r=el('div','','c'),l=el('div','');l.append(el('b',a),el('br',''),el('small',sub));r.append(l,el('b',b,cls));return r};
+    const out=document.getElementById('out');
+    out.replaceChildren(row(d.n,(L?'As of ':'হিসাবের তারিখ: ')+dmy(d.d),(d.b<0?(L?'Advance ':'অগ্রিম '):(L?'Due ':'বাকি '))+tk(Math.abs(d.b)),d.b>0?'r':'g'),
+      ...d.e.map(([date,give,amt,note])=>row(give?(L?'Due':'বাকি'):(L?'Paid':'জমা'),dmy(date)+(note?' · '+note:''),tk(amt),give?'r':'g')));
+  }catch(e){}
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
